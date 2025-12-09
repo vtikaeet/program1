@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory Records</title>
+  <style>
+    body { font-family: Arial; background-color: #f9f9f9; padding: 20px; }
+    h2 { text-align: center; color: #0066cc; }
+    nav {
+      background-color: #0066cc;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: center; }
+    th { background-color: #0066cc; color: white; }
+    tr:nth-child(even) { background-color: #e6f2ff; }
+    tr:nth-child(odd) { background-color: #ffffff; }
+    a, button { margin: 5px; display: inline-block; background-color: #28a745; color: white;
+                padding: 6px 10px; border: none; border-radius: 4px; text-decoration: none; cursor: pointer; }
+    a:hover, button:hover { background-color: #218838; }
+  </style>
+</head>
+<body>
+  <!-- ✅ Navigation Header -->
+  <nav>
+    <a href="/">Add Record</a>
+    <a href="/records">View Records</a>
+  </nav>
+  <h2>All Inventory Records</h2>
+  {% if records %}
+  <table>
+    <thead>
+      <tr>
+        <th>Sr No.</th><th>ID No</th><th>Item Name</th><th>Quantity</th><th>Location</th>
+        <th>Date</th><th>Time</th><th>Category</th><th>Type</th><th>Notes</th><th>Remarks</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for record in records %}
+      <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ record['ID No'] }}</td>
+        <td>{{ record['Item Name'] }}</td>
+        <td>{{ record['Quantity'] }}</td>
+        <td>{{ record['Location'] }}</td>
+        <td>{{ record['Date'] }}</td>
+        <td>{{ record['Time'] }}</td>
+        <td>{{ record['Category'] }}</td>
+        <td>{{ record['Type'] }}</td>
+        <td>{{ record['Notes'] }}</td>
+        <td>{{ record['Remarks'] }}</td>
+        <td>
+          <form method="POST" action="/delete_record" style="display:inline;">
+            <input type="hidden" name="id_no" value="{{ record['ID No'] }}">
+            <button type="submit">Delete</button>
+          </form>
+          <a href="/edit/{{ record['ID No'] }}">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No records found.</p>
+  {% endif %}
+</body>
+</html>
